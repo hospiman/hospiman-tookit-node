@@ -1,5 +1,3 @@
-## Hospiman joi schema validator
+## Hospiman Toolkit Node
 
-Hospiman joi schema validator wrapper
-
-## Caution: This project is still experimental! Do NOT use in production.
+Hospiman helpers functions
