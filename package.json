@@ -1,0 +1,48 @@
+{
+  "name": "@hospiman/tookit-node",
+  "version": "0.0.1",
+  "description": "Hospiman node tookit",
+  "homepage": "https://github.com/hospiman/hospiman-tookit-node#readme",
+  "license": "MIT",
+  "author": "Hospiman",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hospiman/hospiman-tookit-node.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "types": "./dist/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "dev": "vp pack --watch",
+    "test": "vp test",
+    "check": "vp check",
+    "pub": "npm publish",
+    "prepublishOnly": "vp run build"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@1.1.0"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "npm",
+      "version": ">=12.2.0",
+      "onFail": "download"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "bumpp": "^11.1.0",
+    "typescript": "^7.0.2",
+    "vite-plus": "^0.2.4"
+  }
+}
