@@ -62,13 +62,20 @@ export class FileOperationServiceBase {
     return await Promise.resolve(true);
   }
 
+  async bufferToDataUrl(buff: Buffer) {
+    const stringifiedBuffer = buff.toString("base64");
+    const contentType = await this.getFileTypeFromBuffer(buff);
+    const imageBase64 = `data:${contentType?.mime};base64,${stringifiedBuffer}`;
+    return imageBase64;
+  }
+
   async writeFile({
     absolutefileNameWithExtention,
     data,
     recursive,
   }: {
     absolutefileNameWithExtention: string;
-    data: string;
+    data: string | Buffer;
     recursive?: boolean;
   }) {
     if (recursive) {
@@ -76,7 +83,11 @@ export class FileOperationServiceBase {
       await fs.promises.mkdir(folderPath, { recursive: true });
     }
 
-    await fs.promises.writeFile(absolutefileNameWithExtention, data, { encoding: "utf-8" });
+    if (typeof data === "string") {
+      await fs.promises.writeFile(absolutefileNameWithExtention, data, { encoding: "utf-8" });
+    } else {
+      await fs.promises.writeFile(absolutefileNameWithExtention, data);
+    }
 
     return await Promise.resolve(true);
   }
