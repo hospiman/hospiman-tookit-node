@@ -1,6 +1,4 @@
 import crypto from "node:crypto";
-import { LoggingService } from "../helpers/logging-service.ts";
-import { ToolkitGenericError } from "../helpers/errors.ts";
 
 interface IHybridPayload {
   encryptedKey: string;
@@ -100,9 +98,9 @@ export class RsaEncryptionServiceBase {
     inputData,
     publicKey,
   }: {
-    inputData: Record<string, any> | string;
+    inputData: string;
     publicKey: string;
-  }) {
+  }): Promise<string> {
     const keysData = await this.base64ToBuffer(publicKey);
     const rsaPublicKey = await crypto.subtle.importKey(
       "spki",
@@ -155,13 +153,13 @@ export class RsaEncryptionServiceBase {
     });
   }
 
-  async decrypt<T = any>({
+  async decrypt({
     encryptedInput,
     privateKey,
   }: {
     encryptedInput: string;
     privateKey: string;
-  }) {
+  }): Promise<string> {
     const payload = this.fromEncryptedStringToPayload(encryptedInput);
 
     const keysData = await this.base64ToBuffer(privateKey);
@@ -209,12 +207,7 @@ export class RsaEncryptionServiceBase {
       ciphertextData,
     );
 
-    try {
-      const result = new TextDecoder().decode(decryptedBuffer);
-      return JSON.parse(result) as T;
-    } catch (error) {
-      LoggingService.error(error);
-      throw new ToolkitGenericError("Invalid encode result");
-    }
+    const result01 = new TextDecoder().decode(decryptedBuffer);
+    return Promise.resolve(result01);
   }
 }
