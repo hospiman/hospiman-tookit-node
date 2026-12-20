@@ -1,6 +1,6 @@
 {
   "name": "@hospiman/tookit-node",
-  "version": "0.0.2",
+  "version": "0.0.4",
   "description": "Hospiman node tookit",
   "homepage": "https://github.com/hospiman/hospiman-tookit-node#readme",
   "license": "MIT",
@@ -47,5 +47,8 @@
     "bumpp": "^12.3.0",
     "typescript": "^7.1.2",
     "vite-plus": "^1.11.1"
+  },
+  "dependencies": {
+    "file-type": "^22.4.0"
   }
 }
