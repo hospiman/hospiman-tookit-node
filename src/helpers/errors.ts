@@ -1,4 +1,4 @@
-export class SchemaValidatorGenericError extends Error {
+export class ToolkitGenericError extends Error {
   constructor(message: string) {
     super(message);
   }
