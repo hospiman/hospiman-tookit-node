@@ -30,7 +30,7 @@
     "prepublishOnly": "vp run build"
   },
   "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@1.1.0"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001"
   },
   "engines": {
     "node": ">=26"
@@ -44,8 +44,8 @@
   },
   "devDependencies": {
     "@types/node": "^26",
-    "bumpp": "^11.1.0",
-    "typescript": "^7.0.2",
-    "vite-plus": "^0.2.4"
+    "bumpp": "^12.3.0",
+    "typescript": "^7.1.2",
+    "vite-plus": "^1.11.1"
   }
 }
